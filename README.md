@@ -1,9 +1,28 @@
 # data
 
-Data publik untuk proyek-proyek saya. Satu folder per proyek, namanya diawali `@`.
+Gudang data publik untuk proyek-proyek saya.
 
-| Folder | Isi |
-|---|---|
-| [`@lantun/`](@lantun) | Plugin [Lantun](https://github.com/abdullpg/lantun): daftar, berkas pasang, SDK, dan alat pembuatnya |
+## Buat apa repo ini
 
-Lisensi: [MIT](LICENSE), kecuali folder yang menyebut lain.
+Beberapa aplikasi butuh "sesuatu yang bisa diperbarui tanpa merilis ulang aplikasinya": daftar
+plugin, berkas pasang, atau konfigurasi publik. Menyewa server untuk itu berlebihan, jadi semuanya
+ditaruh di sini sebagai berkas biasa dan dibaca langsung lewat `raw.githubusercontent.com`.
+
+- **Tanpa server.** Cukup commit dan push.
+- **Satu folder per proyek**, namanya diawali `@`, supaya tidak saling campur.
+- **Publik semua.** Tidak ada data pribadi, token, atau kunci di sini.
+
+## Isi
+
+| Folder | Untuk | Isinya |
+|---|---|---|
+| [`@lantun/`](@lantun) | [Lantun](https://github.com/abdullpg/lantun), pemutar musik desktop | daftar plugin, berkas `.zip`, SDK, alat pembuat, contoh |
+
+## Menambah proyek baru
+
+Buat folder `@nama-proyek/` dengan `README.md` sendiri yang menjelaskan isinya, lalu tambahkan satu
+baris di tabel atas.
+
+## Lisensi
+
+[MIT](LICENSE), kecuali folder yang menyebut lain.

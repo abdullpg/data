@@ -10,6 +10,14 @@ membuatnya. Folder ini sekaligus **daftar plugin** yang dibaca aplikasi: tanpa s
 | [Info Artis](plugins/artist-info) | info artis dari MusicBrainz | internet (satu situs), tautan, berkas |
 | [Sedang Diputar](plugins/now-playing) | salin judul lagu, lewati versi tertentu | pesan, salin, lewati |
 
+## Tujuannya
+
+Lantun tidak perlu memuat semua fitur yang mungkin diinginkan orang. Yang sifatnya selera (tema,
+suasana suara, info tambahan, filter lagu) lebih pas jadi plugin: bisa dipasang yang mau, dibuat
+siapa saja, dan diperbarui tanpa merilis ulang aplikasinya. Syaratnya satu: plugin tidak boleh jadi
+pintu masuk malware. Karena itu ia jalan terkurung, wajib bertanda tangan, dan semua yang menjangkau
+luar aplikasi harus kamu setujui dulu.
+
 ## Memasang
 
 Di Lantun: **Ctrl+K → Plugin → Jelajah**, pilih, baca izinnya, pasang. Atau unduh `.zip` dari

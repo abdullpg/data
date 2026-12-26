@@ -105,6 +105,9 @@ pub enum Action {
     /// clamps every number, keeps its safety limiter and keeps the listener's headphone
     /// correction. Permission `audio`.
     Audio { rack: serde_json::Value },
+    /// Show the plugin's own panel in a window, only in answer to [`Event::by_hand`].
+    /// Permission `panel`.
+    OpenPanel,
     /// Ask a site named in `plugin.json`'s `hosts`, over HTTPS. `method` is `GET` (or empty) or
     /// `POST`. The answer comes back as [`Event::Fetched`]. Permission `network`.
     Fetch {
@@ -137,6 +140,7 @@ impl Action {
             Action::Skip => "skip",
             Action::TogglePause | Action::Previous => "player",
             Action::Audio { .. } => "audio",
+            Action::OpenPanel => "panel",
             Action::Fetch { .. } => "network",
             Action::PickFile { .. } | Action::SaveFile { .. } => "files",
             Action::OpenLink { .. } => "links",

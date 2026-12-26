@@ -49,6 +49,7 @@ impl Plugin for SenjaStudio {
         let mut reply = match event {
             Event::Load => Reply {
                 commands: vec![
+                    command("settings", "Senja Studio: pengaturan"),
                     command("card", "Salin kartu lagu"),
                     command("palette", "Senja Studio: palet berikutnya"),
                     command("pause", "Senja Studio: jeda atau putar"),
@@ -80,6 +81,7 @@ fn toast(message: impl Into<String>) -> Action {
 
 fn run(s: &mut Settings, command: &str, track: Option<Track>) -> Reply {
     match command {
+        "settings" => Reply { actions: vec![Action::OpenPanel], ..Reply::default() },
         "card" => Reply {
             actions: match track {
                 Some(t) => vec![Action::Copy { text: card(&t) }, toast("Kartu lagu disalin")],

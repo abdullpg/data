@@ -1,6 +1,7 @@
 # Lantun plugins: the SDK, the packing tool and two plugins.
 [workspace]
-members = ["sdk", "tool", "now-playing", "senja-studio", "artist-info"]
+exclude = []
+members = ["sdk", "tool", "plugins/*"]
 resolver = "2"
 
 [profile.release]

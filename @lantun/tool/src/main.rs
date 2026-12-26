@@ -1,10 +1,16 @@
 //! `lantun-pack`: everything a plugin author needs, with no server and no account.
 //!
+//! Run from the folder that holds `plugins/` and `dist/`.
+//!
 //! ```text
-//! cargo run -p lantun-pack -- keygen              make your signing key, once
-//! cargo run -p lantun-pack -- pack <plugin dir>   build, sign and zip into dist/
-//! cargo run -p lantun-pack -- index               write index.json from dist/
+//! cargo run -p lantun-pack -- keygen          make your signing key, once
+//! cargo run -p lantun-pack -- new <id>        start a plugin in plugins/<id>
+//! cargo run -p lantun-pack -- pack <id>       build, sign and zip into dist/
+//! cargo run -p lantun-pack -- index           write index.json from dist/
+//! cargo run -p lantun-pack -- all             pack every plugin, then index
 //! ```
+//!
+//! `list.json` holds the list's name.
 //!
 //! The key is kept outside the repository, in `~/.lantun/publisher.key` (or `$LANTUN_KEY`). Anyone
 //! who has it can publish as you: never commit it, and keep a copy somewhere safe.
@@ -31,10 +37,65 @@ fn main() -> Done {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
         Some("keygen") => keygen(),
-        Some("pack") => pack(Path::new(args.get(1).ok_or("pack <plugin dir>")?)),
+        Some("new") => new_plugin(args.get(1).ok_or("new <id>")?),
+        Some("pack") => pack(&folder(args.get(1).ok_or("pack <id>")?)),
         Some("index") => index(),
-        _ => Err("usage: lantun-pack keygen | pack <plugin dir> | index".into()),
+        Some("all") => all(),
+        _ => Err("usage: lantun-pack keygen | new <id> | pack <id> | index | all".into()),
     }
+}
+
+/// A plugin named by its id, or by the path of its folder.
+fn folder(name: &str) -> PathBuf {
+    let path = PathBuf::from(name);
+    if path.join("plugin.json").is_file() {
+        path
+    } else {
+        Path::new("plugins").join(name)
+    }
+}
+
+fn all() -> Done {
+    let mut folders: Vec<PathBuf> = std::fs::read_dir("plugins")?
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.join("plugin.json").is_file())
+        .collect();
+    folders.sort();
+    // A version that is no longer the current one leaves the list.
+    let _ = std::fs::remove_dir_all("dist");
+    for dir in folders {
+        pack(&dir)?;
+    }
+    index()
+}
+
+/// A plugin that already works: one command, one switch in its panel, and a test.
+fn new_plugin(id: &str) -> Done {
+    if id.is_empty() || !id.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-') {
+        return Err("an id is small letters, digits and -".into());
+    }
+    let dir = Path::new("plugins").join(id);
+    if dir.exists() {
+        return Err(format!("{} is already there", dir.display()).into());
+    }
+    std::fs::create_dir_all(dir.join("src"))?;
+    let kind: String = id
+        .split('-')
+        .flat_map(|w| {
+            let mut c = w.chars();
+            c.next().map(|first| first.to_ascii_uppercase().to_string() + c.as_str())
+        })
+        .collect();
+    for (name, text) in [
+        ("plugin.json", include_str!("../template/plugin.json")),
+        ("Cargo.toml", include_str!("../template/Cargo.toml.txt")),
+        ("src/lib.rs", include_str!("../template/lib.rs")),
+        ("README.md", include_str!("../template/README.md")),
+    ] {
+        std::fs::write(dir.join(name), text.replace("__ID__", id).replace("__NAME__", &kind))?;
+    }
+    println!("{} is ready: cargo test -p {id}, then cargo run -p lantun-pack -- pack {id}", dir.display());
+    Ok(())
 }
 
 fn key_path() -> Result<PathBuf, Box<dyn Error>> {
@@ -178,7 +239,12 @@ fn index() -> Done {
         Ok(text) => serde_json::from_slice(&text)?,
         Err(_) => serde_json::json!([]),
     };
-    let list = serde_json::json!({ "index": 1, "name": "Lantun plugins", "plugins": plugins, "revoked": revoked });
+    let name = std::fs::read("list.json")
+        .ok()
+        .and_then(|t| serde_json::from_slice::<serde_json::Value>(&t).ok())
+        .and_then(|v| v["name"].as_str().map(str::to_string))
+        .unwrap_or_else(|| "Plugins".into());
+    let list = serde_json::json!({ "index": 1, "name": name, "plugins": plugins, "revoked": revoked });
     std::fs::write("index.json", serde_json::to_string_pretty(&list)? + "\n")?;
     std::fs::write("SHA256SUMS", sums)?;
     println!("index.json and SHA256SUMS written");

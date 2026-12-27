@@ -16,12 +16,16 @@ ditaruh di sini sebagai berkas biasa dan dibaca langsung lewat `raw.githubuserco
 
 | Folder | Untuk | Isinya |
 |---|---|---|
-| [`@lantun/`](@lantun) | [Lantun](https://github.com/abdullpg/lantun), pemutar musik desktop | daftar plugin, berkas `.zip`, SDK, alat pembuat, contoh |
+| [`@lantun/`](@lantun) | [Lantun](https://github.com/abdullpg/lantun), pemutar musik desktop | daftar plugin dan berkas `.zip` siap pasang (kodenya di [lantun-plugins](https://github.com/abdullpg/lantun-plugins)) |
 
 ## Menambah proyek baru
 
 Buat folder `@nama-proyek/` dengan `README.md` sendiri yang menjelaskan isinya, lalu tambahkan satu
 baris di tabel atas.
+
+## English
+
+Public data for my projects, one `@folder` each. Lantun's ready-to-install plugins are in `@lantun/`.
 
 ## Lisensi
 

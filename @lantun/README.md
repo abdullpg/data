@@ -5,6 +5,7 @@ Daftar plugin resmi untuk [Lantun](https://github.com/abdullpg/lantun). Aplikasi
 
 | Plugin | Gunanya | Izin |
 |---|---|---|
+| [Lirik Per Kata](dist/lirik-per-kata-1.0.0.zip) | sumber lirik per kata gratis (AMLL TTML DB, Boidu); perlu Lantun 2.2812.181500 atau lebih baru | lirik, internet |
 | [Saring Versi](dist/saring-versi-1.1.0.zip) | melewati versi sped up, slowed, nightcore, 8D; live, karaoke, remix, cover, bass boosted, dan DJ TikTok bisa ditambah | lewati, pesan, panel |
 | [Salin Lirik](dist/salin-lirik-1.0.0.zip) | menyalin lirik lagu yang diputar | lirik, salin, pesan |
 | [Cari di Web](dist/cari-lagu-1.0.0.zip) | mencari chord, arti lirik, atau halaman Genius | tautan, pesan |

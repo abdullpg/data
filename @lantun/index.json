@@ -19,6 +19,25 @@
     },
     {
       "author": "abdullpg",
+      "description": "Menambah sumber lirik per kata gratis: AMLL TTML DB (dicari lewat katalog Netease) dan Boidu. Perlu Lantun 2.2812.181500 atau lebih baru.",
+      "file": "dist/lirik-per-kata-1.0.0.zip",
+      "hosts": [
+        "music.163.com",
+        "raw.githubusercontent.com",
+        "lyrics-api.boidu.dev"
+      ],
+      "id": "lirik-per-kata",
+      "name": "Lirik Per Kata",
+      "permissions": [
+        "lyrics",
+        "network"
+      ],
+      "publisher": "f1VKPYRq49/EuK50dRmZsp1XP796zvfBPsNtPYEXiac=",
+      "sha256": "86da3afa99bbb3d9fe72c26d08af0f5e9dd168887742b58d7f349812b1c638bd",
+      "version": "1.0.0"
+    },
+    {
+      "author": "abdullpg",
       "description": "Menyalin lirik lagu yang sedang diputar, lengkap dengan judul dan artisnya.",
       "file": "dist/salin-lirik-1.0.0.zip",
       "hosts": [],

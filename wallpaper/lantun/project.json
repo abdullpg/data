@@ -1,0 +1,80 @@
+{
+  "file": "index.html",
+  "title": "Lantun",
+  "type": "web",
+  "description": "Lirik Lantun di wallpaper. Buatan abdullpg.",
+  "general": {
+    "properties": {
+      "address": {
+        "type": "textinput",
+        "text": "Alamat wallpaper dari Lantun",
+        "value": "",
+        "order": 0
+      },
+      "zoom": {
+        "type": "slider",
+        "text": "Zoom (%)",
+        "value": 100,
+        "min": 50,
+        "max": 150,
+        "order": 1
+      },
+      "x": {
+        "type": "slider",
+        "text": "Geser mendatar (%)",
+        "value": 0,
+        "min": -30,
+        "max": 30,
+        "order": 2
+      },
+      "y": {
+        "type": "slider",
+        "text": "Geser tegak (%)",
+        "value": 0,
+        "min": -30,
+        "max": 30,
+        "order": 3
+      },
+      "bottom": {
+        "type": "slider",
+        "text": "Jarak dari bawah (px)",
+        "value": 0,
+        "min": 0,
+        "max": 120,
+        "order": 4
+      },
+      "dim": {
+        "type": "slider",
+        "text": "Gelapkan (%)",
+        "value": 0,
+        "min": 0,
+        "max": 90,
+        "order": 5
+      },
+      "brightness": {
+        "type": "slider",
+        "text": "Kecerahan (%)",
+        "value": 100,
+        "min": 50,
+        "max": 150,
+        "order": 6
+      },
+      "saturation": {
+        "type": "slider",
+        "text": "Kepekatan warna (%)",
+        "value": 100,
+        "min": 0,
+        "max": 200,
+        "order": 7
+      },
+      "hue": {
+        "type": "slider",
+        "text": "Putar warna (derajat)",
+        "value": 0,
+        "min": 0,
+        "max": 360,
+        "order": 8
+      }
+    }
+  }
+}

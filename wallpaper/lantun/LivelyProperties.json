@@ -1,0 +1,71 @@
+{
+  "address": {
+    "type": "textbox",
+    "text": "Alamat wallpaper dari Lantun",
+    "value": ""
+  },
+  "zoom": {
+    "type": "slider",
+    "text": "Zoom (%)",
+    "value": 100,
+    "min": 50,
+    "max": 150,
+    "step": 1
+  },
+  "x": {
+    "type": "slider",
+    "text": "Geser mendatar (%)",
+    "value": 0,
+    "min": -30,
+    "max": 30,
+    "step": 1
+  },
+  "y": {
+    "type": "slider",
+    "text": "Geser tegak (%)",
+    "value": 0,
+    "min": -30,
+    "max": 30,
+    "step": 1
+  },
+  "bottom": {
+    "type": "slider",
+    "text": "Jarak dari bawah (px)",
+    "value": 0,
+    "min": 0,
+    "max": 120,
+    "step": 1
+  },
+  "dim": {
+    "type": "slider",
+    "text": "Gelapkan (%)",
+    "value": 0,
+    "min": 0,
+    "max": 90,
+    "step": 1
+  },
+  "brightness": {
+    "type": "slider",
+    "text": "Kecerahan (%)",
+    "value": 100,
+    "min": 50,
+    "max": 150,
+    "step": 1
+  },
+  "saturation": {
+    "type": "slider",
+    "text": "Kepekatan warna (%)",
+    "value": 100,
+    "min": 0,
+    "max": 200,
+    "step": 1
+  },
+  "hue": {
+    "type": "slider",
+    "text": "Putar warna (derajat)",
+    "value": 0,
+    "min": 0,
+    "max": 360,
+    "step": 1
+  }
+}

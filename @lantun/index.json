@@ -35,8 +35,8 @@
     },
     {
       "author": "abdullpg",
-      "description": "Melewati versi yang tidak kamu minta: sped up, slowed, nightcore, 8D, live, karaoke, remix.",
-      "file": "dist/saring-versi-1.0.0.zip",
+      "description": "Melewati versi yang tidak kamu minta: sped up, slowed, nightcore, 8D, live, karaoke, remix, cover, bass boosted, DJ TikTok.",
+      "file": "dist/saring-versi-1.1.0.zip",
       "hosts": [],
       "id": "saring-versi",
       "name": "Saring Versi",
@@ -46,8 +46,8 @@
         "panel"
       ],
       "publisher": "f1VKPYRq49/EuK50dRmZsp1XP796zvfBPsNtPYEXiac=",
-      "sha256": "d0b643b626a68fc63bb6d9403ee8744d1f3e987b6287cbe37acc7e3eca18c907",
-      "version": "1.0.0"
+      "sha256": "0c0e54922234da51d3e5bda5f92cb134c942cb0515144a24e1dcab5f8b23c028",
+      "version": "1.1.0"
     }
   ],
   "revoked": []

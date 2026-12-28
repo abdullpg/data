@@ -5,7 +5,7 @@ Daftar plugin resmi untuk [Lantun](https://github.com/abdullpg/lantun). Aplikasi
 
 | Plugin | Gunanya | Izin |
 |---|---|---|
-| [Saring Versi](dist/saring-versi-1.0.0.zip) | melewati versi sped up, slowed, nightcore, 8D; live, karaoke, dan remix bisa ditambah | lewati, pesan, panel |
+| [Saring Versi](dist/saring-versi-1.1.0.zip) | melewati versi sped up, slowed, nightcore, 8D; live, karaoke, remix, cover, bass boosted, dan DJ TikTok bisa ditambah | lewati, pesan, panel |
 | [Salin Lirik](dist/salin-lirik-1.0.0.zip) | menyalin lirik lagu yang diputar | lirik, salin, pesan |
 | [Cari di Web](dist/cari-lagu-1.0.0.zip) | mencari chord, arti lirik, atau halaman Genius | tautan, pesan |
 
